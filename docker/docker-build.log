@@ -1,0 +1,72 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile-wingman-build
+#1 transferring dockerfile: 693B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/cyberdojofoundation/gcc:ee0bdcd
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 142B done
+#3 DONE 0.0s
+
+#4 [ 1/12] FROM docker.io/cyberdojofoundation/gcc:ee0bdcd
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 6.20kB done
+#5 DONE 0.0s
+
+#6 [ 6/12] RUN ./install-legacy-build.sh && rm ./install-legacy-build.sh
+#6 CACHED
+
+#7 [ 9/12] COPY fff.h /fff
+#7 CACHED
+
+#8 [ 5/12] COPY install-legacy-build.sh .
+#8 CACHED
+
+#9 [ 4/12] RUN ./install-cpputest.sh && rm ./install-cpputest.sh
+#9 CACHED
+
+#10 [ 2/12] RUN apk add --no-cache gcc g++ musl-dev make 			autoconf automake git libtool unzip
+#10 CACHED
+
+#11 [ 7/12] COPY red_amber_green.rb /usr/local/bin
+#11 CACHED
+
+#12 [ 8/12] RUN mkdir /fff
+#12 CACHED
+
+#13 [ 3/12] COPY install-cpputest.sh .
+#13 CACHED
+
+#14 [10/12] RUN mkdir /wingman
+#14 CACHED
+
+#15 [11/12] COPY tdd-build.sh /wingman
+#15 DONE 0.1s
+
+#16 [12/12] RUN apk del git unzip
+#16 0.407 WARNING: Ignoring http://dl-cdn.alpinelinux.org/alpine/edge/main: No such file or directory
+#16 0.471 (1/10) Purging git-perl (2.36.6-r0)
+#16 0.475 (2/10) Purging perl-git (2.36.6-r0)
+#16 0.477 (3/10) Purging git (2.36.6-r0)
+#16 0.488 (4/10) Purging perl-error (0.17029-r1)
+#16 0.490 (5/10) Purging unzip (6.0-r9)
+#16 0.490 (6/10) Purging libcurl (8.5.0-r0)
+#16 0.490 (7/10) Purging ca-certificates (20240226-r0)
+#16 0.499 Executing ca-certificates-20240226-r0.post-deinstall
+#16 0.539 (8/10) Purging brotli-libs (1.0.9-r6)
+#16 0.539 (9/10) Purging nghttp2-libs (1.47.0-r2)
+#16 0.539 (10/10) Purging pcre2 (10.42-r0)
+#16 0.539 Executing busybox-1.35.0-r13.trigger
+#16 0.549 OK: 295 MiB in 69 packages
+#16 DONE 0.6s
+
+#17 exporting to image
+#17 exporting layers 0.0s done
+#17 writing image sha256:8c7162c07ff0c0511f4334af53041fb542f92ce83fb851321db0dfc53ffbd0ce done
+#17 naming to docker.io/jwgrenning/wingman-build done
+#17 DONE 0.1s
