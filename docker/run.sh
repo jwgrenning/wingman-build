@@ -1,19 +1,33 @@
 #!/bin/bash
 
 TAG=jwgrenning/wingman-build
-if [[ "$1" != "" ]]; then
-  TAG=$TAG-$1
-fi
-
 HOST_WORKDIR=${PWD}
 WORKDIR=/home
-COMMAND=${2:-/bin/bash}
 
-sudo docker run \
+if [[ $# -eq 0 ]]; then
+  docker run \
+    --rm \
+    --name wingman-build \
+    --volume "${HOST_WORKDIR}":"${WORKDIR}" \
+    --workdir "${WORKDIR}" \
+    -it "$TAG" \
+    /bin/bash
+  exit $?
+fi
+
+SCRIPT=$1
+shift
+
+# An absolute path inside the mounted directory becomes the path the
+# container sees. Anything else is used as given, relative to that directory.
+if [[ "$SCRIPT" = "$HOST_WORKDIR/"* ]]; then
+  SCRIPT="${SCRIPT#"$HOST_WORKDIR"/}"
+fi
+
+docker run \
   --rm \
   --name wingman-build \
   --volume "${HOST_WORKDIR}":"${WORKDIR}" \
   --workdir "${WORKDIR}" \
-  -it $TAG \
-  $COMMAND
-
+  "$TAG" \
+  bash "$SCRIPT" "$@"
